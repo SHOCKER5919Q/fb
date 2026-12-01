@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Word Counter</h2>
+
+<input id="str" placeholder="Enter a sentence">
+<button onclick="countWords()">Count</button>
+
+<h3 id="result"></h3>
+
+<script>
+function countWords() {
+  let s = document.getElementById("str").value.trim();
+
+  let count = s === "" ? 0 : s.split(/\s+/).length;
+
+  document.getElementById("result").innerHTML =
+    "Number of words: " + count;
+}
+</script>
+
+</body>
+</html>

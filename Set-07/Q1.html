@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+nav {
+  background: black;
+  padding: 15px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+}
+.dropdown {
+  display: inline-block;
+  position: relative;
+}
+.menu {
+  display: none;
+  position: absolute;
+  background: gray;
+  min-width: 120px;
+}
+.menu a {
+  display: block;
+}
+.dropdown:hover .menu {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+
+  <div class="dropdown">
+    <a href="#">Services ▼</a>
+    <div class="menu">
+      <a href="#">Web Design</a>
+      <a href="#">Development</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+
+  <a href="#">Contact</a>
+</nav>
+
+</body>
+</html>

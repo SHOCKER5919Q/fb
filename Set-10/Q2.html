@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Maximum and Minimum</h2>
+<input id="arr" placeholder="Enter numbers separated by commas">
+<button onclick="find()">Find</button>
+<p id="result"></p>
+
+<script>
+function find() {
+  let a = document.getElementById("arr").value
+    .split(",").map(Number);
+
+  if (!a.length || a.some(isNaN)) {
+    document.getElementById("result").innerHTML = "Invalid input";
+    return;
+  }
+
+  let max = Math.max(...a);
+  let min = Math.min(...a);
+
+  document.getElementById("result").innerHTML =
+    "Maximum: " + max + "<br>Minimum: " + min;
+}
+</script>
+
+</body>
+</html>

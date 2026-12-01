@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Counter App</h2>
+<h1 id="count">0</h1>
+
+<button onclick="change(1)">Increment</button>
+<button onclick="change(-1)">Decrement</button>
+
+<script>
+let count = 0;
+
+function change(n) {
+  count += n;
+  document.getElementById("count").innerHTML = count;
+}
+</script>
+
+</body>
+</html>

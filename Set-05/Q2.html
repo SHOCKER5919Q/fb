@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Simple Calculator</h2>
+
+<input id="a" type="number" placeholder="Number 1">
+<input id="b" type="number" placeholder="Number 2">
+
+<br><br>
+<button onclick="calc('+')">Add</button>
+<button onclick="calc('-')">Subtract</button>
+<button onclick="calc('*')">Multiply</button>
+<button onclick="calc('/')">Divide</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calc(op) {
+  let a = Number(document.getElementById("a").value);
+  let b = Number(document.getElementById("b").value);
+  let r;
+
+  if (op == "+") r = a + b;
+  else if (op == "-") r = a - b;
+  else if (op == "*") r = a * b;
+  else if (op == "/")
+    r = b == 0 ? "Cannot divide by zero" : a / b;
+
+  document.getElementById("result").innerHTML = r;
+}
+</script>
+</body>
+</html>

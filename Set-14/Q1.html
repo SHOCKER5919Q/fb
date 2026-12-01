@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Palindrome Checker</h2>
+
+<input id="str" placeholder="Enter a string">
+<button onclick="check()">Check</button>
+
+<h3 id="result"></h3>
+
+<script>
+function check() {
+  let s = document.getElementById("str").value;
+  let rev = s.split("").reverse().join("");
+
+  if (s.toLowerCase() == rev.toLowerCase())
+    document.getElementById("result").innerHTML = "Palindrome";
+  else
+    document.getElementById("result").innerHTML = "Not Palindrome";
+}
+</script>
+
+</body>
+</html>

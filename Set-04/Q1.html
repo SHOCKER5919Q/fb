@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; }
+fieldset {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid blue;
+}
+input { margin: 8px; padding: 6px; }
+input:focus { background: lightyellow; }
+input[type=checkbox], input[type=radio] {
+  accent-color: blue;
+}
+button {
+  background: blue;
+  color: white;
+  padding: 8px;
+}
+</style>
+</head>
+<body>
+
+<form>
+<fieldset>
+<legend>Personal Details</legend>
+
+Name: <input type="text" required><br>
+Email: <input type="email" required><br>
+
+Gender:
+<input type="radio" name="gender">Male
+<input type="radio" name="gender">Female
+<br>
+
+Hobbies:
+<input type="checkbox">Music
+<input type="checkbox">Sports
+<br>
+
+<button type="submit">Submit</button>
+</fieldset>
+</form>
+
+</body>
+</html>
