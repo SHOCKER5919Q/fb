@@ -5,19 +5,19 @@
 
 <form>
   Name:
-  <input type="text" required maxlength="20"><br><br>
+  <input type="text" name="name" required maxlength="20"><br><br>
 
   Email:
-  <input type="email" required><br><br>
+  <input type="email" name="email" required><br><br>
 
   Password:
-  <input type="password" required minlength="6" maxlength="12"><br><br>
+  <input type="password" name="password" required minlength="6" maxlength="12"><br><br>
 
   Age:
-  <input type="number" min="18" max="60" required><br><br>
+  <input type="number" name="age" min="18" max="60" required><br><br>
 
   Phone:
-  <input type="tel" pattern="[0-9]{10}" required
+  <input type="tel" name="phone" pattern="[0-9]{10}" required
          placeholder="10 digit number"><br><br>
 
   <input type="submit" value="Register">

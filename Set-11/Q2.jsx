@@ -4,7 +4,6 @@ function Navbar() {
   return <h2>My Shopping Store</h2>;
 }
 
-// Stateless component
 function ProductItem({ name, price, image }) {
   return (
     <div>
@@ -16,7 +15,6 @@ function ProductItem({ name, price, image }) {
   );
 }
 
-// Class component
 class ProductList extends Component {
   render() {
     return (

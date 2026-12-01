@@ -8,20 +8,19 @@ app.use(express.json());
 
 let patients = [];
 
-// HTTP health-check server
 http.createServer((req, res) => {
   if (req.url == "/health-check")
     res.end("Hospital Server is Healthy");
+  else
+    res.end("Visit /health-check");
 }).listen(3001);
 
-// EventEmitter
 const event = new EventEmitter();
 
 event.on("patientAdmitted", name => {
   console.log("Patient Admitted:", name);
 });
 
-// Callback admission
 function admitPatient(patient, callback) {
   setTimeout(() => {
     patients.push(patient);
@@ -29,12 +28,10 @@ function admitPatient(patient, callback) {
   }, 500);
 }
 
-// GET all patients
 app.get("/patients", (req, res) => {
   res.json(patients);
 });
 
-// GET patients by room or type using URL module
 app.get("/search", (req, res) => {
   const u = url.parse(req.url, true);
   const { room, type } = u.query;
@@ -47,7 +44,6 @@ app.get("/search", (req, res) => {
   res.json(result);
 });
 
-// POST patient admission
 app.post("/patients", (req, res) => {
   let patient = { id: Date.now(), ...req.body };
 

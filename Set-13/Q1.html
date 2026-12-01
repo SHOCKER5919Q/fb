@@ -12,7 +12,7 @@
 <script>
 function find() {
   let a = document.getElementById("arr").value
-    .split(",").map(Number);
+    .split(",").filter(x => x.trim() !== "").map(Number);
 
   if (!a.length || a.some(isNaN)) {
     document.getElementById("result").innerHTML = "Invalid input";

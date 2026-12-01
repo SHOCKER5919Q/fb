@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 
-// Functional component
 function QuestionCard({ question, options, answer, check }) {
   return (
     <div>
@@ -14,16 +13,15 @@ function QuestionCard({ question, options, answer, check }) {
   );
 }
 
-// Stateless component
 function Result({ score, total }) {
   return <h2>{`Your Score: ${score}/${total}`}</h2>;
 }
 
-// Class component
 class QuizController extends Component {
   state = {
     index: 0,
     score: 0,
+    selected: "",
     finished: false
   };
   questions = [
@@ -46,6 +44,7 @@ class QuizController extends Component {
     this.setState({
       score,
       index,
+      selected: op,
       finished: index === this.questions.length
     });
   };

@@ -10,29 +10,24 @@ let employees = [
   { id: 1, name: "Ravi", salary: 20000 }
 ];
 
-// Separate health check server
 http.createServer((req, res) => {
   res.end("Payroll Server is Running");
 }).listen(3001);
 
-// Callback payroll calculation
 function calculate(salary, callback) {
   setTimeout(() => callback(salary - 2000), 500);
 }
 
-// GET all employees
 app.get("/employees", (req, res) => {
   res.json(employees);
 });
 
-// POST employee
 app.post("/employees", (req, res) => {
   const emp = { id: Date.now(), ...req.body };
   employees.push(emp);
   res.json(emp);
 });
 
-// GET employee by ID using URL module
 app.get("/employees/:id", (req, res) => {
   const u = url.parse(req.url);
   const id = u.pathname.split("/").pop();
@@ -45,7 +40,6 @@ app.get("/employees/:id", (req, res) => {
   });
 });
 
-// Blocking and non-blocking FS
 fs.writeFileSync("report.txt", "Payroll Report");
 console.log("Blocking read:", fs.readFileSync("report.txt", "utf8"));
 

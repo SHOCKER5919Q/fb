@@ -1,18 +1,16 @@
 import React, { Component } from "react";
 
-// Functional component
 function ContactList({ contacts }) {
   return (
     <div>
       <h3>Contact List</h3>
       {contacts.map((c, i) => (
-        <p key={i}>{c.name} - {c.phone}</p>
+        <p key={i}>{`${c.name} - ${c.phone}`}</p>
       ))}
     </div>
   );
 }
 
-// Class component
 class ContactForm extends Component {
   state = { name: "", phone: "" };
 

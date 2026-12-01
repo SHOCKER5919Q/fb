@@ -11,7 +11,11 @@
 
 <script>
 function check() {
-  let s = document.getElementById("str").value;
+  let s = document.getElementById("str").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (s === "") {
+    document.getElementById("result").innerHTML = "Enter a string";
+    return;
+  }
   let rev = s.split("").reverse().join("");
 
   if (s.toLowerCase() == rev.toLowerCase())
